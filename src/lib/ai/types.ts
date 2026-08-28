@@ -13,6 +13,7 @@ export interface ListInfo {
   id: string;
   name: string;
   description: string | null;
+  keywords?: string[]; // 用户为该 List 设置的分类参考关键词
 }
 
 export interface ClassifyResult {

@@ -62,6 +62,7 @@ export async function GET() {
       id: list.id,
       name: list.name,
       color: list.color,
+      keywords: list.keywords,
       count: list._count.repositories,
     }));
 

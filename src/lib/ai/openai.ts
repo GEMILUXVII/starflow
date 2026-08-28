@@ -47,7 +47,10 @@ export class OpenAIAdapter implements AIProvider {
 
   private buildPromptZh(repo: RepoInfo, lists: ListInfo[]): string {
     const listsText = lists.length > 0
-      ? lists.map((l, i) => `${i + 1}. ${l.name}`).join("\n")
+      ? lists.map((l, i) => {
+          const keywords = l.keywords && l.keywords.length > 0 ? `（关键词：${l.keywords.join("、")}）` : "";
+          return `${i + 1}. ${l.name}${keywords}`;
+        }).join("\n")
       : "（暂无）";
 
     const readmeSection = repo.readmeSummary
@@ -73,8 +76,9 @@ ${standardCategories}
 ## 分类规则（严格遵守）
 
 1. **优先匹配现有 List**：如果用户已有相关 List，必须使用现有 List
-2. **否则使用标准分类**：从上面的标准分类中选择最合适的
-3. **禁止创建新分类名称**：只能使用现有 List 名称或标准分类名称
+2. **关键词优先**：如果仓库的名称、描述、语言、Topics 或 README 摘要与某个 List 的关键词匹配，必须优先选择该 List（用户自定义的关键词比通用关键词映射更可信）
+3. **否则使用标准分类**：从上面的标准分类中选择最合适的
+4. **禁止创建新分类名称**：只能使用现有 List 名称或标准分类名称
 
 关键词对应：
 - proxy/clash/v2ray/vpn/翻墙 → 代理工具
@@ -105,7 +109,10 @@ ${standardCategories}
 
   private buildPromptEn(repo: RepoInfo, lists: ListInfo[]): string {
     const listsText = lists.length > 0
-      ? lists.map((l, i) => `${i + 1}. ${l.name}`).join("\n")
+      ? lists.map((l, i) => {
+          const keywords = l.keywords && l.keywords.length > 0 ? ` (keywords: ${l.keywords.join(", ")})` : "";
+          return `${i + 1}. ${l.name}${keywords}`;
+        }).join("\n")
       : "(None)";
 
     const readmeSection = repo.readmeSummary
@@ -131,8 +138,9 @@ ${standardCategories}
 ## Classification Rules (Strictly Follow)
 
 1. **Prioritize existing Lists**: If user has a relevant List, you MUST use it
-2. **Otherwise use standard categories**: Choose the most appropriate from above
-3. **Do NOT create new category names**: Only use existing List names or standard category names
+2. **Keywords take precedence**: If the repository name, description, language, Topics, or README summary matches a List's keywords, you MUST prioritize that List (user-defined keywords are more reliable than the generic mappings below)
+3. **Otherwise use standard categories**: Choose the most appropriate from above
+4. **Do NOT create new category names**: Only use existing List names or standard category names
 
 Keyword mappings:
 - proxy/clash/v2ray/vpn → Proxy Tools

@@ -88,11 +88,21 @@
   },
   "list": {
     "create": "新建 List",
+    "createDescription": "创建一个新的分类来整理你的 Stars",
     "edit": "编辑 List",
+    "editDescription": "修改 List 的名称、颜色或 AI 分类关键词",
     "name": "名称",
     "namePlaceholder": "输入 List 名称",
+    "keywords": "AI 分类关键词（可选）",
+    "keywordsPlaceholder": "例如：lsposed, magisk, root（逗号分隔）",
+    "keywordsHint": "这些关键词会提供给 AI 参考，帮助把相关仓库更准确地归类到这个 List",
     "color": "颜色",
-    "deleteConfirm": "确定要删除这个 List 吗？List 中的仓库不会被删除。"
+    "deleteTitle": "确认删除",
+    "deleteConfirm": "确定要删除这个 List 吗？List 中的仓库不会被删除。",
+    "confirmDelete": "确认删除",
+    "creating": "创建中...",
+    "saving": "保存中...",
+    "deleting": "删除中..."
   },
   "note": {
     "title": "笔记",

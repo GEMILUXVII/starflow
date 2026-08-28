@@ -10,6 +10,7 @@ const importSchema = z.object({
       name: z.string(),
       color: z.string(),
       description: z.string().nullable().optional(),
+      keywords: z.string().nullable().optional(),
     })
   ).optional(),
   repositories: z.array(
@@ -79,6 +80,7 @@ export async function POST(request: NextRequest) {
             name: list.name,
             color: list.color,
             description: list.description || null,
+            keywords: list.keywords || "",
             order: order++,
           },
         });

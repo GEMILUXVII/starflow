@@ -105,6 +105,7 @@ model List {
   userId      String
   name        String
   description String?
+  keywords    String   @default("") // AI 分类参考关键词，逗号分隔
   color       String   @default("#6366f1")
   icon        String?
   order       Int      @default(0)

@@ -22,6 +22,7 @@ interface SidebarProps {
     id: string;
     name: string;
     color: string;
+    keywords?: string;
     count: number;
   }>;
   languages: Array<{
@@ -33,7 +34,7 @@ interface SidebarProps {
   selectedList?: string;
   selectedLanguage?: string;
   onCreateList?: () => void;
-  onEditList?: (list: { id: string; name: string; color: string }) => void;
+  onEditList?: (list: { id: string; name: string; color: string; keywords?: string }) => void;
 }
 
 export function Sidebar({
@@ -121,7 +122,7 @@ export function Sidebar({
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        onEditList?.({ id: list.id, name: list.name, color: list.color });
+                        onEditList?.({ id: list.id, name: list.name, color: list.color, keywords: list.keywords });
                       }}
                     >
                       <Pencil className="h-3 w-3" />
