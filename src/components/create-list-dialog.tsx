@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -17,7 +18,7 @@ import { LIST_COLORS } from "@/lib/colors";
 interface CreateListDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (name: string, color: string) => void;
+  onSubmit: (name: string, color: string, keywords: string) => void;
 }
 
 export function CreateListDialog({
@@ -25,7 +26,10 @@ export function CreateListDialog({
   onOpenChange,
   onSubmit,
 }: CreateListDialogProps) {
+  const t = useTranslations("list");
+  const tCommon = useTranslations("common");
   const [name, setName] = useState("");
+  const [keywords, setKeywords] = useState("");
   const [color, setColor] = useState(LIST_COLORS[11]); // default indigo
   const [loading, setLoading] = useState(false);
 
@@ -35,8 +39,9 @@ export function CreateListDialog({
 
     setLoading(true);
     try {
-      await onSubmit(name.trim(), color);
+      await onSubmit(name.trim(), color, keywords.trim());
       setName("");
+      setKeywords("");
       setColor(LIST_COLORS[11]);
     } finally {
       setLoading(false);
@@ -48,24 +53,34 @@ export function CreateListDialog({
       <DialogContent className="sm:max-w-[400px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>新建 List</DialogTitle>
+            <DialogTitle>{t("create")}</DialogTitle>
             <DialogDescription>
-              创建一个新的分类来整理你的 Stars
+              {t("createDescription")}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <Label htmlFor="name">名称</Label>
+              <Label htmlFor="name">{t("name")}</Label>
               <Input
                 id="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="例如：前端工具"
+                placeholder={t("namePlaceholder")}
                 autoFocus
               />
             </div>
             <div className="grid gap-2">
-              <Label>颜色</Label>
+              <Label htmlFor="keywords">{t("keywords")}</Label>
+              <Input
+                id="keywords"
+                value={keywords}
+                onChange={(e) => setKeywords(e.target.value)}
+                placeholder={t("keywordsPlaceholder")}
+              />
+              <p className="text-xs text-muted-foreground">{t("keywordsHint")}</p>
+            </div>
+            <div className="grid gap-2">
+              <Label>{t("color")}</Label>
               <div className="flex gap-2 flex-wrap">
                 {LIST_COLORS.map((c) => (
                   <button
@@ -87,10 +102,10 @@ export function CreateListDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              取消
+              {tCommon("cancel")}
             </Button>
             <Button type="submit" disabled={!name.trim() || loading}>
-              {loading ? "创建中..." : "创建"}
+              {loading ? t("creating") : tCommon("create")}
             </Button>
           </DialogFooter>
         </form>

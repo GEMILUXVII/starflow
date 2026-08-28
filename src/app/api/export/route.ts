@@ -50,6 +50,7 @@ export async function GET(request: NextRequest) {
         name: l.name,
         color: l.color,
         description: l.description,
+        keywords: l.keywords,
       })),
       repositories: userRepos.map((ur) => ({
         fullName: ur.repository.fullName,

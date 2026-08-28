@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -18,13 +19,14 @@ interface List {
   id: string;
   name: string;
   color: string;
+  keywords?: string;
 }
 
 interface EditListDialogProps {
   open: boolean;
   list: List | null;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (id: string, name: string, color: string) => void;
+  onSubmit: (id: string, name: string, color: string, keywords: string) => void;
   onDelete: (id: string) => void;
 }
 
@@ -35,7 +37,10 @@ export function EditListDialog({
   onSubmit,
   onDelete,
 }: EditListDialogProps) {
+  const t = useTranslations("list");
+  const tCommon = useTranslations("common");
   const [name, setName] = useState("");
+  const [keywords, setKeywords] = useState("");
   const [color, setColor] = useState(LIST_COLORS[11]);
   const [loading, setLoading] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -44,6 +49,7 @@ export function EditListDialog({
   useEffect(() => {
     if (list) {
       setName(list.name);
+      setKeywords(list.keywords || "");
       setColor(list.color);
     }
     setShowDeleteConfirm(false);
@@ -55,7 +61,7 @@ export function EditListDialog({
 
     setLoading(true);
     try {
-      await onSubmit(list.id, name.trim(), color);
+      await onSubmit(list.id, name.trim(), color, keywords.trim());
     } finally {
       setLoading(false);
     }
@@ -79,9 +85,9 @@ export function EditListDialog({
         {showDeleteConfirm ? (
           <>
             <DialogHeader>
-              <DialogTitle>确认删除</DialogTitle>
+              <DialogTitle>{t("deleteTitle")}</DialogTitle>
               <DialogDescription>
-                确定要删除 List "{list.name}" 吗？此操作不可撤销，但不会影响仓库的 Star 状态。
+                {t("deleteConfirm")}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter className="gap-2 sm:gap-0">
@@ -91,7 +97,7 @@ export function EditListDialog({
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={loading}
               >
-                取消
+                {tCommon("cancel")}
               </Button>
               <Button
                 type="button"
@@ -99,31 +105,41 @@ export function EditListDialog({
                 onClick={handleDelete}
                 disabled={loading}
               >
-                {loading ? "删除中..." : "确认删除"}
+                {loading ? t("deleting") : t("confirmDelete")}
               </Button>
             </DialogFooter>
           </>
         ) : (
           <form onSubmit={handleSubmit}>
             <DialogHeader>
-              <DialogTitle>编辑 List</DialogTitle>
+              <DialogTitle>{t("edit")}</DialogTitle>
               <DialogDescription>
-                修改 List 的名称或颜色
+                {t("editDescription")}
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid gap-2">
-                <Label htmlFor="edit-name">名称</Label>
+                <Label htmlFor="edit-name">{t("name")}</Label>
                 <Input
                   id="edit-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="例如：前端工具"
+                  placeholder={t("namePlaceholder")}
                   autoFocus
                 />
               </div>
               <div className="grid gap-2">
-                <Label>颜色</Label>
+                <Label htmlFor="edit-keywords">{t("keywords")}</Label>
+                <Input
+                  id="edit-keywords"
+                  value={keywords}
+                  onChange={(e) => setKeywords(e.target.value)}
+                  placeholder={t("keywordsPlaceholder")}
+                />
+                <p className="text-xs text-muted-foreground">{t("keywordsHint")}</p>
+              </div>
+              <div className="grid gap-2">
+                <Label>{t("color")}</Label>
                 <div className="flex gap-2 flex-wrap">
                   {LIST_COLORS.map((c) => (
                     <button
@@ -146,17 +162,17 @@ export function EditListDialog({
                 onClick={() => setShowDeleteConfirm(true)}
                 className="sm:mr-auto"
               >
-                删除
+                {tCommon("delete")}
               </Button>
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => onOpenChange(false)}
               >
-                取消
+                {tCommon("cancel")}
               </Button>
               <Button type="submit" disabled={!name.trim() || loading}>
-                {loading ? "保存中..." : "保存"}
+                {loading ? t("saving") : tCommon("save")}
               </Button>
             </DialogFooter>
           </form>

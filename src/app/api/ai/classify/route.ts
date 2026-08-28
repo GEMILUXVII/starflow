@@ -57,8 +57,20 @@ export async function POST(request: Request) {
       id: true,
       name: true,
       description: true,
+      keywords: true,
     },
   });
+
+  // 解析每个 List 的关键词（逗号分隔 → 数组），提供给 AI 参考
+  const listInfos = lists.map((l) => ({
+    id: l.id,
+    name: l.name,
+    description: l.description,
+    keywords: (l.keywords || "")
+      .split(/[,，、\n]/)
+      .map((k) => k.trim())
+      .filter(Boolean),
+  }));
 
   // 解析 topics
   let topics: string[] = [];
@@ -115,7 +127,7 @@ export async function POST(request: Request) {
         topics,
         readmeSummary,
       },
-      lists,
+      listInfos,
       { locale }
     );
 

@@ -7,6 +7,7 @@ const createListSchema = z.object({
   name: z.string().min(1).max(50),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
   description: z.string().max(200).optional(),
+  keywords: z.string().max(200).optional(),
 });
 
 export async function GET() {
@@ -32,6 +33,7 @@ export async function GET() {
         name: list.name,
         color: list.color,
         description: list.description,
+        keywords: list.keywords,
         count: list._count.repositories,
       }))
     );
@@ -61,7 +63,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, color, description } = parsed.data;
+    const { name, color, description, keywords } = parsed.data;
 
     // 检查名称是否已存在
     const existing = await prisma.list.findUnique({
@@ -92,6 +94,7 @@ export async function POST(request: NextRequest) {
         name,
         color,
         description,
+        keywords,
         order: (maxOrder._max.order || 0) + 1,
       },
     });

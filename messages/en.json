@@ -88,11 +88,21 @@
   },
   "list": {
     "create": "New List",
+    "createDescription": "Create a new list to organize your stars",
     "edit": "Edit List",
+    "editDescription": "Update the list's name, color, or AI classification keywords",
     "name": "Name",
     "namePlaceholder": "Enter list name",
+    "keywords": "AI Keywords (optional)",
+    "keywordsPlaceholder": "e.g. lsposed, magisk, root (comma separated)",
+    "keywordsHint": "These keywords are provided to the AI to classify relevant repositories into this list more accurately",
     "color": "Color",
-    "deleteConfirm": "Are you sure you want to delete this list? Repositories in this list will not be deleted."
+    "deleteTitle": "Confirm Delete",
+    "deleteConfirm": "Are you sure you want to delete this list? Repositories in this list will not be deleted.",
+    "confirmDelete": "Confirm Delete",
+    "creating": "Creating...",
+    "saving": "Saving...",
+    "deleting": "Deleting..."
   },
   "note": {
     "title": "Notes",

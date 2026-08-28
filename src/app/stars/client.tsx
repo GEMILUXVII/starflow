@@ -64,6 +64,7 @@ interface List {
   id: string;
   name: string;
   color: string;
+  keywords?: string;
   count: number;
 }
 
@@ -89,7 +90,7 @@ export function StarsClient({ user }: { user: User }) {
   const [itemsPerPage, setItemsPerPage] = useState(50);
   const [compactView, setCompactView] = useState(false);
   const [showCreateList, setShowCreateList] = useState(false);
-  const [editingList, setEditingList] = useState<{ id: string; name: string; color: string } | null>(null);
+  const [editingList, setEditingList] = useState<{ id: string; name: string; color: string; keywords?: string } | null>(null);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [total, setTotal] = useState(0);
@@ -451,12 +452,12 @@ export function StarsClient({ user }: { user: User }) {
     }
   };
 
-  const handleCreateList = async (name: string, color: string) => {
+  const handleCreateList = async (name: string, color: string, keywords: string) => {
     try {
       await fetch("/api/lists", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, color }),
+        body: JSON.stringify({ name, color, keywords }),
       });
       await fetchStats();
       setShowCreateList(false);
@@ -465,12 +466,12 @@ export function StarsClient({ user }: { user: User }) {
     }
   };
 
-  const handleEditList = async (id: string, name: string, color: string) => {
+  const handleEditList = async (id: string, name: string, color: string, keywords: string) => {
     try {
       await fetch(`/api/lists/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, color }),
+        body: JSON.stringify({ name, color, keywords }),
       });
       await fetchStats();
       await fetchRepositories(1, false);
